@@ -119,7 +119,7 @@ export async function recordActivity(uid) {
   const snap = await getDoc(ref)
   if (!snap.exists()) return
 
-  const { streakData } = snap.data()
+  const streakData = snap.data()?.streakData || {}
   const today = getTodayString()
 
   if (streakData.lastActiveDate === today) return
@@ -862,7 +862,10 @@ export function verifyTeacherId(code) {
   )
 }
 
-export async function setUserRole(uid, role, teacherId = null, department = 'Computer Science & Engineering') {
+export async function setUserRole(uid, role, teacherId = null, department = 'Computer Science & Engineering', email = '') {
+  if (role === 'admin') {
+    throw new Error('Unauthorized role assignment: admin role requires administrator privileges.')
+  }
   const profileRef = doc(db, 'users', uid, 'profile', 'main')
   const updates = {
     role,
@@ -871,6 +874,11 @@ export async function setUserRole(uid, role, teacherId = null, department = 'Com
     updatedAt: serverTimestamp(),
   }
   if (role === 'teacher') {
+    const cleanEmail = (email || '').toLowerCase().trim()
+    const authorized = cleanEmail ? await checkTeacherAuthorization(cleanEmail) : null
+    if (!authorized) {
+      throw new Error('Teacher role requires administrator allowlist approval.')
+    }
     updates.teacherId = teacherId
     updates.verifiedTeacher = true
   }

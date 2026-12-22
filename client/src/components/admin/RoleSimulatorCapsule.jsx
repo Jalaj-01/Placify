@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Shield, GraduationCap, School, BookOpenCheck, Eye } from 'lucide-react'
+import { useAuth } from '@/hooks/useAuth'
+import { isSuperAdmin } from '@/config/adminConfig'
 
 const SIMULATION_ROLES = [
   { id: 'admin', label: 'Admin Master', icon: Shield, color: 'text-amber-400 bg-amber-500/15 border-amber-500/30' },
@@ -9,6 +11,8 @@ const SIMULATION_ROLES = [
 ]
 
 export default function RoleSimulatorCapsule({ compact = false }) {
+  const { user, profile } = useAuth()
+  const isAdmin = isSuperAdmin((user?.email || '').toLowerCase().trim()) || profile?.role === 'admin'
   const [activeRole, setActiveRole] = useState(() => localStorage.getItem('placify_active_role') || 'admin')
 
   useEffect(() => {
@@ -18,6 +22,8 @@ export default function RoleSimulatorCapsule({ compact = false }) {
     window.addEventListener('placify-role-change', handleRoleChange)
     return () => window.removeEventListener('placify-role-change', handleRoleChange)
   }, [])
+
+  if (!isAdmin) return null
 
   const handleSelect = (roleId) => {
     setActiveRole(roleId)

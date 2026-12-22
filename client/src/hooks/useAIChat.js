@@ -4,7 +4,16 @@ import { chatWithAI, analyzePreparation, generateInterviewBrief, explainTopic } 
 const STORAGE_KEY = 'ally_chat_messages_v1'
 
 function getWelcomeMessage() {
-  const rawRole = (localStorage.getItem('placify_active_role') || '').toLowerCase().trim()
+  let storedProfile = null
+  try {
+    storedProfile = JSON.parse(localStorage.getItem('placement_tracker_profile') || 'null')
+  } catch {}
+  const isAdmin = storedProfile?.role === 'admin'
+  const rawRole = (
+    isAdmin
+      ? (localStorage.getItem('placify_active_role') || 'admin')
+      : (storedProfile?.role || '')
+  ).toLowerCase().trim()
   const role = rawRole === 'faculty' ? 'teacher' : (rawRole === 'research' ? 'phd' : rawRole)
 
   if (role === 'teacher') {

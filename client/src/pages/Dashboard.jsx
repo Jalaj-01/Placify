@@ -227,6 +227,15 @@ export default function Dashboard() {
           updateTopic={updateTopic}
         />
       )}
+
+      {!['student', 'teacher', 'phd', 'admin'].includes(effectiveRole) && (
+        <div role="alert" className="rounded-2xl border border-amber-500/30 bg-amber-500/10 p-6 text-center space-y-2">
+          <h2 className="text-sm font-bold text-text-primary">Unsupported Role</h2>
+          <p className="text-xs text-text-secondary">
+            The role &ldquo;{effectiveRole}&rdquo; does not have a configured workspace. Please contact an administrator.
+          </p>
+        </div>
+      )}
     </div>
   )
 }

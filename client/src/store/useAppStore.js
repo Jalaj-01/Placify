@@ -1,13 +1,29 @@
 import { create } from 'zustand'
 
+function safeGetStorage(key) {
+  try {
+    return localStorage.getItem(key)
+  } catch {
+    return null
+  }
+}
+
+function safeSetStorage(key, value) {
+  try {
+    localStorage.setItem(key, value)
+  } catch {
+    // Ignore storage unavailable or quota exceeded errors
+  }
+}
+
 const getInitialTheme = () => {
-  const version = localStorage.getItem('placify_palette_version')
+  const version = safeGetStorage('placify_palette_version')
   if (version !== 'v2') {
-    localStorage.setItem('placify_palette_version', 'v2')
-    localStorage.setItem('placify_theme', 'light')
+    safeSetStorage('placify_palette_version', 'v2')
+    safeSetStorage('placify_theme', 'light')
     return 'light'
   }
-  const saved = localStorage.getItem('placify_theme')
+  const saved = safeGetStorage('placify_theme')
   if (saved) return saved
   return 'light'
 }
@@ -23,7 +39,7 @@ export const useAppStore = create((set) => ({
   theme: getInitialTheme(),
   toggleTheme: () => set((s) => {
     const nextTheme = s.theme === 'dark' ? 'light' : 'dark'
-    localStorage.setItem('placify_theme', nextTheme)
+    safeSetStorage('placify_theme', nextTheme)
     if (nextTheme === 'dark') {
       document.documentElement.classList.add('dark')
       document.documentElement.classList.remove('light')

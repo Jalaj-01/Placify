@@ -1,0 +1,932 @@
+{
+  "timestamp": "2026-12-10T06:49:12.898Z",
+  "environment": {
+    "clientEnvExists": true,
+    "serverEnvExists": true,
+    "clientMode": "external-url",
+    "unconfiguredBuildError": null
+  },
+  "staticAudit": {
+    "filesScanned": 165,
+    "totalButtonsFoundInCode": 731,
+    "noopHandlers": 0,
+    "placeholderLinks": 0,
+    "unlabelledIconButtonsHeuristic": 6,
+    "bundleStats": [
+      {
+        "file": "index-BiAU5scp.js",
+        "sizeKB": 3027.97
+      },
+      {
+        "file": "index-D83CIfB1.css",
+        "sizeKB": 239.94
+      },
+      {
+        "file": "workbox-window.prod.es5-BBnX5xw4.js",
+        "sizeKB": 5.61
+      }
+    ],
+    "issues": [
+      {
+        "severity": "WARN",
+        "file": "client/src/components/dashboard/DashboardShell.jsx",
+        "message": "client/src/components/dashboard/DashboardShell.jsx: orphaned functions referencing hoveredIdx/setHoveredIdx/setTooltipState"
+      },
+      {
+        "severity": "WARN",
+        "file": "client/src/App.jsx",
+        "message": "Main JS bundle (index-BiAU5scp.js) is 3027.97 KB (> 500 KB). Routes are statically imported instead of React.lazy()."
+      },
+      {
+        "severity": "INFO",
+        "file": "client/src/pages/Landing.jsx",
+        "message": "Top-bar Demo Student/Faculty/PhD buttons use \"hidden md:inline-flex\" (mobile users rely on bottom Summit section Launch buttons)."
+      }
+    ]
+  },
+  "api": {
+    "apiUrl": "http://127.0.0.1:3101",
+    "endpoints": [
+      {
+        "url": "http://127.0.0.1:3101/health",
+        "method": "GET",
+        "status": 200,
+        "error": null,
+        "headers": {
+          "access-control-allow-origin": "http://localhost:5173",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "bodyPreview": {
+          "status": "ok"
+        },
+        "samples": 5,
+        "minMs": 5.67,
+        "avgMs": 10.65,
+        "p95Ms": 28.85,
+        "maxMs": 28.85,
+        "expectedStatus": 200,
+        "passed": true
+      },
+      {
+        "url": "http://127.0.0.1:3101/api/parse-url",
+        "method": "POST",
+        "status": 401,
+        "error": null,
+        "headers": {
+          "access-control-allow-origin": "http://localhost:5173",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "bodyPreview": {
+          "error": "Authentication required"
+        },
+        "samples": 3,
+        "minMs": 6.02,
+        "avgMs": 30.53,
+        "p95Ms": 78.94,
+        "maxMs": 78.94,
+        "expectedStatus": 401,
+        "passed": true
+      },
+      {
+        "url": "http://127.0.0.1:3101/api/ai/analyze",
+        "method": "POST",
+        "status": 401,
+        "error": null,
+        "headers": {
+          "access-control-allow-origin": "http://localhost:5173",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "bodyPreview": {
+          "error": "Authentication required"
+        },
+        "samples": 3,
+        "minMs": 4.04,
+        "avgMs": 4.9,
+        "p95Ms": 6.24,
+        "maxMs": 6.24,
+        "expectedStatus": 401,
+        "passed": true
+      },
+      {
+        "url": "http://127.0.0.1:3101/api/ai/interview-brief",
+        "method": "POST",
+        "status": 401,
+        "error": null,
+        "headers": {
+          "access-control-allow-origin": "http://localhost:5173",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "bodyPreview": {
+          "error": "Authentication required"
+        },
+        "samples": 3,
+        "minMs": 3.24,
+        "avgMs": 3.59,
+        "p95Ms": 3.82,
+        "maxMs": 3.82,
+        "expectedStatus": 401,
+        "passed": true
+      },
+      {
+        "url": "http://127.0.0.1:3101/api/ai/explain-topic",
+        "method": "POST",
+        "status": 401,
+        "error": null,
+        "headers": {
+          "access-control-allow-origin": "http://localhost:5173",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "bodyPreview": {
+          "error": "Authentication required"
+        },
+        "samples": 3,
+        "minMs": 2.87,
+        "avgMs": 3.54,
+        "p95Ms": 4,
+        "maxMs": 4,
+        "expectedStatus": 401,
+        "passed": true
+      },
+      {
+        "url": "http://127.0.0.1:3101/api/ai/chat",
+        "method": "POST",
+        "status": 401,
+        "error": null,
+        "headers": {
+          "access-control-allow-origin": "http://localhost:5173",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "bodyPreview": {
+          "error": "Authentication required"
+        },
+        "samples": 3,
+        "minMs": 2.98,
+        "avgMs": 3.21,
+        "p95Ms": 3.61,
+        "maxMs": 3.61,
+        "expectedStatus": 401,
+        "passed": true
+      },
+      {
+        "url": "http://127.0.0.1:3101/api/execute/java",
+        "method": "POST",
+        "status": 401,
+        "error": null,
+        "headers": {
+          "access-control-allow-origin": "http://localhost:5173",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "bodyPreview": {
+          "error": "Authentication required"
+        },
+        "samples": 3,
+        "minMs": 2.47,
+        "avgMs": 3.53,
+        "p95Ms": 4.42,
+        "maxMs": 4.42,
+        "expectedStatus": 401,
+        "passed": true
+      },
+      {
+        "url": "http://127.0.0.1:3101/api/execute/verilog",
+        "method": "POST",
+        "status": 401,
+        "error": null,
+        "headers": {
+          "access-control-allow-origin": "http://localhost:5173",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "bodyPreview": {
+          "error": "Authentication required"
+        },
+        "samples": 3,
+        "minMs": 2.04,
+        "avgMs": 2.35,
+        "p95Ms": 2.77,
+        "maxMs": 2.77,
+        "expectedStatus": 401,
+        "passed": true
+      },
+      {
+        "url": "http://127.0.0.1:3101/api/library/upload",
+        "method": "POST",
+        "status": 401,
+        "error": null,
+        "headers": {
+          "access-control-allow-origin": "http://localhost:5173",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "bodyPreview": {
+          "error": "Authentication required"
+        },
+        "samples": 3,
+        "minMs": 2.05,
+        "avgMs": 2.27,
+        "p95Ms": 2.56,
+        "maxMs": 2.56,
+        "expectedStatus": 401,
+        "passed": true
+      },
+      {
+        "url": "http://127.0.0.1:3101/api/assessments/evaluate",
+        "method": "POST",
+        "status": 401,
+        "error": null,
+        "headers": {
+          "access-control-allow-origin": "http://localhost:5173",
+          "content-type": "application/json; charset=utf-8"
+        },
+        "bodyPreview": {
+          "error": "Authentication required"
+        },
+        "samples": 3,
+        "minMs": 1.92,
+        "avgMs": 2.21,
+        "p95Ms": 2.52,
+        "maxMs": 2.52,
+        "expectedStatus": 401,
+        "passed": true
+      }
+    ],
+    "invalidTokenAuthGuard": {
+      "url": "http://127.0.0.1:3101/api/ai/chat",
+      "method": "POST",
+      "status": 401,
+      "error": null,
+      "headers": {
+        "access-control-allow-origin": null,
+        "content-type": "application/json; charset=utf-8"
+      },
+      "bodyPreview": {
+        "error": "Invalid or expired token"
+      },
+      "samples": 2,
+      "minMs": 3.38,
+      "avgMs": 286.76,
+      "p95Ms": 570.13,
+      "maxMs": 570.13,
+      "passed": true
+    },
+    "socketRealtime": {
+      "passed": true,
+      "connectLatencyMs": 52.68,
+      "inviteRoundTripMs": 4.92,
+      "notebookSyncRoundTripMs": 5.73
+    }
+  },
+  "services": {
+    "geminiKeyConfigured": true,
+    "urlParser": {
+      "passed": true,
+      "responseMs": 1101.87,
+      "sample": {
+        "title": "Two Sum",
+        "platform": "LeetCode",
+        "difficulty": "Easy",
+        "tag": "Arrays"
+      }
+    },
+    "geminiExplainTopic": {
+      "passed": true,
+      "responseMs": 4702.25,
+      "bulletsCount": 4
+    },
+    "geminiChat": {
+      "passed": false,
+      "responseMs": 996.96,
+      "error": "[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-pro:generateContent: [404 Not Found] models/gemini-1.5-pro is not found for API version v1beta, or is not supported for generateContent. Call ModelService.ListModels to see the list of available models and their supported methods."
+    }
+  },
+  "browser": {
+    "clientUrl": "https://placify-jg.vercel.app",
+    "browserExecutable": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "landing": {
+      "coldLoadMs": 3232.11,
+      "warmReloadMs": 586.34,
+      "perfMetrics": {
+        "ttfbMs": 47.4,
+        "domContentLoadedMs": 2357.1,
+        "loadEventMs": 2357.5,
+        "firstPaintMs": 2028,
+        "firstContentfulPaintMs": 2472,
+        "resourceCount": 5,
+        "totalTransferKB": 835.9
+      },
+      "desktopButtons": {
+        "totalVisibleInteractive": 18,
+        "disabledCount": 0,
+        "disabledButtons": [],
+        "missingLabelCount": 0,
+        "missingLabelButtons": [],
+        "overlappedCount": 0,
+        "overlappedButtons": [],
+        "horizontalOverflowPx": 0
+      },
+      "landingActions": [
+        {
+          "button": "1. Student Placement Suite",
+          "visible": true,
+          "clickResponseMs": 1425.95
+        },
+        {
+          "button": "2. Faculty Syllabus & Grades",
+          "visible": true,
+          "clickResponseMs": 1379.37
+        },
+        {
+          "button": "3. PhD Research Pipeline",
+          "visible": true,
+          "clickResponseMs": 480.27
+        }
+      ],
+      "mobileButtons": {
+        "totalVisibleInteractive": 10,
+        "disabledCount": 0,
+        "disabledButtons": [],
+        "missingLabelCount": 0,
+        "missingLabelButtons": [],
+        "overlappedCount": 0,
+        "overlappedButtons": [],
+        "horizontalOverflowPx": 0
+      },
+      "mobileTopDemoVisible": false,
+      "mobileSummitDemoVisible": true
+    },
+    "student": {
+      "loginTransitionMs": 972.07,
+      "demoPersistedAfterReload": false,
+      "dockTooltip": {
+        "passed": true,
+        "tooltipText": "Dashboard",
+        "responseMs": 109.41
+      },
+      "drawersAndModals": [
+        {
+          "feature": "Profile Menu Toggle",
+          "passed": true,
+          "responseMs": 521.54
+        },
+        {
+          "feature": "Mock Timer Modal",
+          "passed": true,
+          "responseMs": 97.92
+        },
+        {
+          "feature": "AI Coach Drawer",
+          "passed": true,
+          "responseMs": 203.34
+        },
+        {
+          "feature": "Sticky Notes Inline Form",
+          "passed": true,
+          "responseMs": 642.63
+        },
+        {
+          "feature": "Notifications / Invites Drawer",
+          "passed": true,
+          "responseMs": 103.79
+        }
+      ],
+      "routes": [
+        {
+          "path": "/dashboard",
+          "name": "Student Dashboard",
+          "passed": true,
+          "renderMs": 746.91,
+          "bodyTextLen": 567,
+          "error": null,
+          "buttonAudit": {
+            "totalVisibleInteractive": 21,
+            "disabledCount": 0,
+            "disabledButtons": [],
+            "missingLabelCount": 0,
+            "missingLabelButtons": [],
+            "overlappedCount": 0,
+            "overlappedButtons": [],
+            "horizontalOverflowPx": 0
+          },
+          "clickResults": []
+        },
+        {
+          "path": "/problems",
+          "name": "Problem Log",
+          "passed": true,
+          "renderMs": 371.02,
+          "bodyTextLen": 317,
+          "error": null,
+          "buttonAudit": {
+            "totalVisibleInteractive": 23,
+            "disabledCount": 1,
+            "disabledButtons": [
+              "Parse"
+            ],
+            "missingLabelCount": 0,
+            "missingLabelButtons": [],
+            "overlappedCount": 0,
+            "overlappedButtons": [],
+            "horizontalOverflowPx": 0
+          },
+          "clickResults": [
+            {
+              "selector": "button:has-text(\"Aptitude\")",
+              "passed": true,
+              "responseMs": 209.47
+            },
+            {
+              "selector": "button:has-text(\"DSA\")",
+              "passed": true,
+              "responseMs": 195.09
+            }
+          ]
+        },
+        {
+          "path": "/topics",
+          "name": "Topic Mastery",
+          "passed": true,
+          "renderMs": 748.01,
+          "bodyTextLen": 237,
+          "error": null,
+          "buttonAudit": {
+            "totalVisibleInteractive": 29,
+            "disabledCount": 0,
+            "disabledButtons": [],
+            "missingLabelCount": 0,
+            "missingLabelButtons": [],
+            "overlappedCount": 0,
+            "overlappedButtons": [],
+            "horizontalOverflowPx": 0
+          },
+          "clickResults": []
+        },
+        {
+          "path": "/applications",
+          "name": "Applications Kanban",
+          "passed": true,
+          "renderMs": 367.03,
+          "bodyTextLen": 236,
+          "error": null,
+          "buttonAudit": {
+            "totalVisibleInteractive": 19,
+            "disabledCount": 0,
+            "disabledButtons": [],
+            "missingLabelCount": 2,
+            "missingLabelButtons": [
+              {
+                "tag": "button",
+                "className": "p-1.5 rounded-md transition-colors bg-hover text-accent-ligh"
+              },
+              {
+                "tag": "button",
+                "className": "p-1.5 rounded-md transition-colors text-text-muted hover:tex"
+              }
+            ],
+            "overlappedCount": 0,
+            "overlappedButtons": [],
+            "horizontalOverflowPx": 0
+          },
+          "clickResults": [
+            {
+              "selector": "button:has-text(\"Add Application\")",
+              "passed": true,
+              "responseMs": 362.13
+            }
+          ]
+        },
+        {
+          "path": "/classroom",
+          "name": "Classroom Vault",
+          "passed": true,
+          "renderMs": 514.11,
+          "bodyTextLen": 451,
+          "error": null,
+          "buttonAudit": {
+            "totalVisibleInteractive": 17,
+            "disabledCount": 0,
+            "disabledButtons": [],
+            "missingLabelCount": 0,
+            "missingLabelButtons": [],
+            "overlappedCount": 0,
+            "overlappedButtons": [],
+            "horizontalOverflowPx": 0
+          },
+          "clickResults": []
+        },
+        {
+          "path": "/courses",
+          "name": "Course Vault",
+          "passed": true,
+          "renderMs": 390.36,
+          "bodyTextLen": 309,
+          "error": null,
+          "buttonAudit": {
+            "totalVisibleInteractive": 18,
+            "disabledCount": 0,
+            "disabledButtons": [],
+            "missingLabelCount": 0,
+            "missingLabelButtons": [],
+            "overlappedCount": 0,
+            "overlappedButtons": [],
+            "horizontalOverflowPx": 0
+          },
+          "clickResults": []
+        },
+        {
+          "path": "/dsa-lab",
+          "name": "DSA 3D Lab",
+          "passed": true,
+          "renderMs": 446.3,
+          "bodyTextLen": 7382,
+          "error": null,
+          "buttonAudit": {
+            "totalVisibleInteractive": 21,
+            "disabledCount": 0,
+            "disabledButtons": [],
+            "missingLabelCount": 0,
+            "missingLabelButtons": [],
+            "overlappedCount": 0,
+            "overlappedButtons": [],
+            "horizontalOverflowPx": 0
+          },
+          "clickResults": []
+        },
+        {
+          "path": "/dsa-courses",
+          "name": "DSA Masterclass",
+          "passed": true,
+          "renderMs": 1454.61,
+          "bodyTextLen": 3763,
+          "error": null,
+          "buttonAudit": {
+            "totalVisibleInteractive": 53,
+            "disabledCount": 0,
+            "disabledButtons": [],
+            "missingLabelCount": 0,
+            "missingLabelButtons": [],
+            "overlappedCount": 0,
+            "overlappedButtons": [],
+            "horizontalOverflowPx": 0
+          },
+          "clickResults": []
+        },
+        {
+          "path": "/playground",
+          "name": "Code Playground",
+          "passed": true,
+          "renderMs": 731.43,
+          "bodyTextLen": 316,
+          "error": null,
+          "buttonAudit": {
+            "totalVisibleInteractive": 27,
+            "disabledCount": 0,
+            "disabledButtons": [],
+            "missingLabelCount": 0,
+            "missingLabelButtons": [],
+            "overlappedCount": 0,
+            "overlappedButtons": [],
+            "horizontalOverflowPx": 0
+          },
+          "clickResults": []
+        },
+        {
+          "path": "/library",
+          "name": "Resource Library",
+          "passed": true,
+          "renderMs": 638.57,
+          "bodyTextLen": 316,
+          "error": null,
+          "buttonAudit": {
+            "totalVisibleInteractive": 15,
+            "disabledCount": 0,
+            "disabledButtons": [],
+            "missingLabelCount": 0,
+            "missingLabelButtons": [],
+            "overlappedCount": 0,
+            "overlappedButtons": [],
+            "horizontalOverflowPx": 0
+          },
+          "clickResults": []
+        },
+        {
+          "path": "/notes",
+          "name": "Notes & Notebook",
+          "passed": true,
+          "renderMs": 602.91,
+          "bodyTextLen": 1966,
+          "error": null,
+          "buttonAudit": {
+            "totalVisibleInteractive": 47,
+            "disabledCount": 0,
+            "disabledButtons": [],
+            "missingLabelCount": 0,
+            "missingLabelButtons": [],
+            "overlappedCount": 1,
+            "overlappedButtons": [
+              {
+                "label": "Export",
+                "blockedBy": "button.pnew-dashboard-profile"
+              }
+            ],
+            "horizontalOverflowPx": 0
+          },
+          "clickResults": []
+        },
+        {
+          "path": "/bookmarks",
+          "name": "Bookmarks",
+          "passed": true,
+          "renderMs": 517.75,
+          "bodyTextLen": 314,
+          "error": null,
+          "buttonAudit": {
+            "totalVisibleInteractive": 23,
+            "disabledCount": 0,
+            "disabledButtons": [],
+            "missingLabelCount": 0,
+            "missingLabelButtons": [],
+            "overlappedCount": 0,
+            "overlappedButtons": [],
+            "horizontalOverflowPx": 0
+          },
+          "clickResults": []
+        },
+        {
+          "path": "/shares",
+          "name": "Shares & Invites",
+          "passed": true,
+          "renderMs": 591.74,
+          "bodyTextLen": 497,
+          "error": null,
+          "buttonAudit": {
+            "totalVisibleInteractive": 20,
+            "disabledCount": 0,
+            "disabledButtons": [],
+            "missingLabelCount": 0,
+            "missingLabelButtons": [],
+            "overlappedCount": 0,
+            "overlappedButtons": [],
+            "horizontalOverflowPx": 0
+          },
+          "clickResults": []
+        },
+        {
+          "path": "/community",
+          "name": "Community Hub",
+          "passed": true,
+          "renderMs": 473.46,
+          "bodyTextLen": 439,
+          "error": null,
+          "buttonAudit": {
+            "totalVisibleInteractive": 21,
+            "disabledCount": 0,
+            "disabledButtons": [],
+            "missingLabelCount": 0,
+            "missingLabelButtons": [],
+            "overlappedCount": 1,
+            "overlappedButtons": [
+              {
+                "label": "Code Playground 0",
+                "blockedBy": "input.w-full bg-surface border border-border-s"
+              }
+            ],
+            "horizontalOverflowPx": 0
+          },
+          "clickResults": []
+        },
+        {
+          "path": "/ai-coach",
+          "name": "AI Placement Coach",
+          "passed": true,
+          "renderMs": 1452.25,
+          "bodyTextLen": 1233,
+          "error": null,
+          "buttonAudit": {
+            "totalVisibleInteractive": 34,
+            "disabledCount": 2,
+            "disabledButtons": [
+              "Send Message",
+              "Send Message"
+            ],
+            "missingLabelCount": 0,
+            "missingLabelButtons": [],
+            "overlappedCount": 22,
+            "overlappedButtons": [
+              {
+                "label": "Dashboard",
+                "blockedBy": "div.fixed inset-0 bg-black/40 backdrop-blur-"
+              },
+              {
+                "label": "Topic Mastery",
+                "blockedBy": "div.fixed inset-0 bg-black/40 backdrop-blur-"
+              },
+              {
+                "label": "Applications",
+                "blockedBy": "div.fixed inset-0 bg-black/40 backdrop-blur-"
+              },
+              {
+                "label": "Community",
+                "blockedBy": "div.fixed inset-0 bg-black/40 backdrop-blur-"
+              },
+              {
+                "label": "Bookmarks",
+                "blockedBy": "div.fixed inset-0 bg-black/40 backdrop-blur-"
+              },
+              {
+                "label": "Notes & Notebook",
+                "blockedBy": "div.fixed inset-0 bg-black/40 backdrop-blur-"
+              },
+              {
+                "label": "Resource Library",
+                "blockedBy": "div.fixed inset-0 bg-black/40 backdrop-blur-"
+              },
+              {
+                "label": "Code Playground",
+                "blockedBy": "div.fixed inset-0 bg-black/40 backdrop-blur-"
+              },
+              {
+                "label": "AI Placement Coach",
+                "blockedBy": "div.fixed inset-0 bg-black/40 backdrop-blur-"
+              },
+              {
+                "label": "Shares & Invites",
+                "blockedBy": "div.fixed inset-0 bg-black/40 backdrop-blur-"
+              }
+            ],
+            "horizontalOverflowPx": 0
+          },
+          "clickResults": []
+        }
+      ]
+    },
+    "teacher": {
+      "loginTransitionMs": 694.26,
+      "tabs": [
+        {
+          "tab": "Courses & Rosters",
+          "passed": true,
+          "responseMs": 478.62,
+          "visibleButtons": 23,
+          "overlappedButtons": 0
+        },
+        {
+          "tab": "Syllabus Tracker & Pace",
+          "passed": true,
+          "responseMs": 247.52,
+          "visibleButtons": 23,
+          "overlappedButtons": 0
+        },
+        {
+          "tab": "Class Routine & Proxy",
+          "passed": true,
+          "responseMs": 331.92,
+          "visibleButtons": 23,
+          "overlappedButtons": 0
+        },
+        {
+          "tab": "Coding Assessments",
+          "passed": true,
+          "responseMs": 339.75,
+          "visibleButtons": 23,
+          "overlappedButtons": 0
+        },
+        {
+          "tab": "Research Manager",
+          "passed": true,
+          "responseMs": 329.56,
+          "visibleButtons": 23,
+          "overlappedButtons": 0
+        },
+        {
+          "tab": "Notices & Office Hours",
+          "passed": true,
+          "responseMs": 313.81,
+          "visibleButtons": 23,
+          "overlappedButtons": 0
+        }
+      ]
+    },
+    "phd": {
+      "loginTransitionMs": 618.03,
+      "tabs": [
+        {
+          "tab": "Dashboard Overview",
+          "passed": true,
+          "responseMs": 434.42
+        },
+        {
+          "tab": "TA Operations & Proctoring",
+          "passed": true,
+          "responseMs": 294.23
+        },
+        {
+          "tab": "Supervisor Meeting Logbook",
+          "passed": true,
+          "responseMs": 273.02
+        },
+        {
+          "tab": "Grants & Expense Tracker",
+          "passed": true,
+          "responseMs": 295.34
+        }
+      ],
+      "addPaperModal": {
+        "passed": true,
+        "responseMs": 161.72
+      }
+    },
+    "runtimeDiagnostics": {
+      "consoleErrorsCount": 12,
+      "consoleErrors": [
+        {
+          "context": "demo-student-login",
+          "text": "[2026-12-10T06:48:48.605Z]  @firebase/firestore: Firestore (13.0.0): Uncaught Error in snapshot listener: FirebaseError: [code=permission-denied]: Missing or insufficient permissions."
+        },
+        {
+          "context": "demo-student-login",
+          "text": "[2026-12-10T06:48:48.606Z]  @firebase/firestore: Firestore (13.0.0): Uncaught Error in snapshot listener: FirebaseError: [code=permission-denied]: Missing or insufficient permissions."
+        },
+        {
+          "context": "demo-student-login",
+          "text": "[2026-12-10T06:48:48.994Z]  @firebase/firestore: Firestore (13.0.0): Uncaught Error in snapshot listener: FirebaseError: [code=permission-denied]: Missing or insufficient permissions."
+        },
+        {
+          "context": "route:/shares",
+          "text": "[2026-12-10T06:49:01.787Z]  @firebase/firestore: Firestore (13.0.0): Uncaught Error in snapshot listener: FirebaseError: [code=permission-denied]: Missing or insufficient permissions."
+        },
+        {
+          "context": "demo-teacher",
+          "text": "[2026-12-10T06:49:07.505Z]  @firebase/firestore: Firestore (13.0.0): Uncaught Error in snapshot listener: FirebaseError: [code=permission-denied]: Missing or insufficient permissions."
+        },
+        {
+          "context": "demo-teacher",
+          "text": "[2026-12-10T06:49:07.505Z]  @firebase/firestore: Firestore (13.0.0): Uncaught Error in snapshot listener: FirebaseError: [code=permission-denied]: Missing or insufficient permissions."
+        },
+        {
+          "context": "demo-teacher",
+          "text": "[2026-12-10T06:49:07.599Z]  @firebase/firestore: Firestore (13.0.0): Uncaught Error in snapshot listener: FirebaseError: [code=permission-denied]: Missing or insufficient permissions."
+        },
+        {
+          "context": "teacher-tab:Courses & Rosters",
+          "text": "subscribeTeacherCourses error: FirebaseError: Missing or insufficient permissions."
+        },
+        {
+          "context": "teacher-tab:Courses & Rosters",
+          "text": "subscribeTeacherCourses error: FirebaseError: Missing or insufficient permissions."
+        },
+        {
+          "context": "demo-phd",
+          "text": "[2026-12-10T06:49:10.702Z]  @firebase/firestore: Firestore (13.0.0): Uncaught Error in snapshot listener: FirebaseError: [code=permission-denied]: Missing or insufficient permissions."
+        },
+        {
+          "context": "demo-phd",
+          "text": "[2026-12-10T06:49:10.703Z]  @firebase/firestore: Firestore (13.0.0): Uncaught Error in snapshot listener: FirebaseError: [code=permission-denied]: Missing or insufficient permissions."
+        },
+        {
+          "context": "demo-phd",
+          "text": "[2026-12-10T06:49:10.791Z]  @firebase/firestore: Firestore (13.0.0): Uncaught Error in snapshot listener: FirebaseError: [code=permission-denied]: Missing or insufficient permissions."
+        }
+      ],
+      "pageErrorsCount": 0,
+      "pageErrors": [],
+      "failedRequestsCount": 7,
+      "failedRequests": [
+        {
+          "context": "route:/bookmarks",
+          "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel?gsessionid=TylSRSRlcwQKArmdRut8VSGgH9YZHt8kcFYcZrUVWSKz3Q5bkmvEbQ&VER=8&database=projects%2Fplacement-tracker-5acc4%2Fdatabases%2F(default)&RID=rpc&SID=HdSFHZwp5nNRdgLMIRzE3g&AID=0&CI=0&TYPE=xmlhttp&zx=9dkefrylbluy&t=1",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "context": "route:/bookmarks",
+          "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel?VER=8&database=projects%2Fplacement-tracker-5acc4%2Fdatabases%2F(default)&gsessionid=TylSRSRlcwQKArmdRut8VSGgH9YZHt8kcFYcZrUVWSKz3Q5bkmvEbQ&SID=HdSFHZwp5nNRdgLMIRzE3g&RID=35075&AID=71&zx=5uqcz3x95q4&t=1",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "context": "route:/shares",
+          "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel?gsessionid=IR1GgIx69F8Viyvx4Odrv-KpRKBaAh5TVevj8b6ZM1qvK36NLujrJQ&VER=8&database=projects%2Fplacement-tracker-5acc4%2Fdatabases%2F(default)&RID=rpc&SID=-EjPMOAGzLBHp6zNc74O6A&AID=0&CI=0&TYPE=xmlhttp&zx=syxyz7fgg6d1&t=1",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "context": "route:/shares",
+          "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel?VER=8&database=projects%2Fplacement-tracker-5acc4%2Fdatabases%2F(default)&gsessionid=IR1GgIx69F8Viyvx4Odrv-KpRKBaAh5TVevj8b6ZM1qvK36NLujrJQ&SID=-EjPMOAGzLBHp6zNc74O6A&RID=93083&AID=2&zx=j69omt9ncpz&t=1",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "context": "route:/shares",
+          "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel?VER=8&database=projects%2Fplacement-tracker-5acc4%2Fdatabases%2F(default)&gsessionid=IR1GgIx69F8Viyvx4Odrv-KpRKBaAh5TVevj8b6ZM1qvK36NLujrJQ&SID=-EjPMOAGzLBHp6zNc74O6A&RID=93084&AID=2&zx=ceni1f18u3m7&t=1",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "context": "route:/ai-coach",
+          "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel?gsessionid=R7SCHTfKb9OT8VxmhAESQa-t5Bbn7Uln7_716Xs9DM_PYAOo_9ouew&VER=8&database=projects%2Fplacement-tracker-5acc4%2Fdatabases%2F(default)&RID=rpc&SID=VuBDx_qZccuoXfccqfebUg&AID=0&CI=0&TYPE=xmlhttp&zx=pe3tbyycd413&t=1",
+          "reason": "net::ERR_ABORTED"
+        },
+        {
+          "context": "demo-phd",
+          "url": "https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel?gsessionid=a4Pau142YtVVS3eMCprTPLOtKOZFktrzw8b1hkUjYSdBvKItLyat3Q&VER=8&database=projects%2Fplacement-tracker-5acc4%2Fdatabases%2F(default)&RID=rpc&SID=55uV0aONa_jbUv8I-nZpVw&AID=0&CI=0&TYPE=xmlhttp&zx=8nprd5yb46dh&t=1",
+          "reason": "net::ERR_ABORTED"
+        }
+      ],
+      "httpErrorsCount": 0,
+      "httpErrors": []
+    }
+  }
+}

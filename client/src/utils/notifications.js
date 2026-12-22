@@ -2,10 +2,15 @@ import { formatDate } from './dateHelpers'
 
 // Request permission for showing notifications
 export async function requestNotificationPermission() {
-  if (!('Notification' in window)) return false
+  if (typeof window === 'undefined' || !('Notification' in window)) return false
   if (Notification.permission === 'granted') return true
-  const permission = await Notification.requestPermission()
-  return permission === 'granted'
+  if (Notification.permission === 'denied') return false
+  try {
+    const permission = await Notification.requestPermission()
+    return permission === 'granted'
+  } catch {
+    return false
+  }
 }
 
 // Fire a browser notification
@@ -38,9 +43,23 @@ export function showNotification(title, body) {
 
 // Scheduled check for daily streaks & application deadlines
 export function runNotificationScheduler(streakData, applications) {
-  if (!('Notification' in window) || Notification.permission !== 'granted') return
+  if (typeof window === 'undefined' || !('Notification' in window) || Notification.permission !== 'granted') return
 
   const todayStr = new Date().toISOString().split('T')[0]
+  const safeGet = (key) => {
+    try {
+      return localStorage.getItem(key)
+    } catch {
+      return null
+    }
+  }
+  const safeSet = (key, value) => {
+    try {
+      localStorage.setItem(key, value)
+    } catch {
+      // Ignore storage unavailable or quota errors
+    }
+  }
 
   // 1. Streak reminder (fire at 8:00 PM if no activity today)
   const lastActive = streakData?.lastActiveDate
@@ -49,33 +68,35 @@ export function runNotificationScheduler(streakData, applications) {
     // Fire evening reminder if user is inactive
     if (currentHour >= 19) {
       const lastKey = 'streak_notified_today'
-      const notified = localStorage.getItem(lastKey)
+      const notified = safeGet(lastKey)
       if (notified !== todayStr) {
         showNotification(
           'Streak Warning! 🔥',
           `Keep your ${streakData?.currentStreak || 0}-day preparation streak alive! Log a problem or topic now.`
         )
-        localStorage.setItem(lastKey, todayStr)
+        safeSet(lastKey, todayStr)
       }
     }
   }
 
   // 2. Deadline alert (fire notification if interview/OA is within 24 hours)
-  applications.forEach((app) => {
-    if (!app.roundDate) return
+  const safeApps = Array.isArray(applications) ? applications : []
+  safeApps.forEach((app) => {
+    if (!app?.roundDate) return
     const d = app.roundDate.toDate ? app.roundDate.toDate() : new Date(app.roundDate)
+    if (Number.isNaN(d.getTime())) return
     const diff = d.getTime() - Date.now()
 
     // 24 hours limit
     if (diff > 0 && diff <= 24 * 60 * 60 * 1000) {
       const appKey = `app_notified_${app.id}`
-      const notified = localStorage.getItem(appKey)
+      const notified = safeGet(appKey)
       if (!notified) {
         showNotification(
           'Upcoming Round Reminder 🚀',
           `Your interview/OA round for ${app.companyName} (${app.role}) is scheduled for ${formatDate(app.roundDate)}!`
         )
-        localStorage.setItem(appKey, 'true')
+        safeSet(appKey, 'true')
       }
     }
   })

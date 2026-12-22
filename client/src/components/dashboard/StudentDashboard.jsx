@@ -30,8 +30,9 @@ function ActivityCalendar({ streakData }) {
   const activeDays = new Set((Array.isArray(streakData?.activityLog) ? streakData.activityLog : []).map(dateKey).filter(Boolean))
   const monthName = today.toLocaleString(undefined, { month: 'long', year: 'numeric' })
 
+  const streakCount = Number.isFinite(Number(streakData?.currentStreak)) ? Number(streakData.currentStreak) : 0
   return <section className="refresh-card refresh-calendar" aria-label="Daily active streak calendar">
-    <div className="refresh-calendar__heading"><div><h2>Daily active streak</h2><p>{monthName} · {streakData?.currentStreak || 0} day streak</p></div><span>This month</span></div>
+    <div className="refresh-calendar__heading"><div><h2>Daily active streak</h2><p>{monthName} · {streakCount} day streak</p></div><span>This month</span></div>
     <div className="refresh-calendar__grid" role="grid" aria-label={monthName}>
       {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((day, index) => <span className="refresh-calendar__weekday" role="columnheader" key={`${day}-${index}`}>{day}</span>)}
       {Array.from({ length: offset }, (_, index) => <span className="refresh-calendar__blank" role="gridcell" key={`blank-${index}`} />)}
@@ -78,9 +79,10 @@ function NotePanel() {
 
 function CompetencyMap({ topics }) {
   const axes = ['DSA', 'OS', 'DBMS', 'CN', 'OOPS', 'Aptitude']
+  const safeTopics = Array.isArray(topics) ? topics.filter(Boolean) : []
   const values = axes.map((subject) => {
-    const matching = topics.filter((topic) => subject === 'Aptitude' ? String(topic?.subject || '').startsWith('Aptitude') : topic?.subject === subject)
-    return matching.length ? Math.round(matching.filter((topic) => topic.status === 'Done').length / matching.length * 100) : 0
+    const matching = safeTopics.filter((topic) => subject === 'Aptitude' ? String(topic?.subject || '').startsWith('Aptitude') : topic?.subject === subject)
+    return matching.length ? Math.round(matching.filter((topic) => topic?.status === 'Done').length / matching.length * 100) : 0
   })
   const points = values.map((value, index) => {
     const angle = -Math.PI / 2 + index * Math.PI / 3

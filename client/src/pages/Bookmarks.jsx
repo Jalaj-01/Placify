@@ -7,6 +7,7 @@ import {
 import ShareDialog from '@/components/share/ShareDialog'
 
 import { useAuth } from '@/hooks/useAuth'
+import { isSuperAdmin } from '@/config/adminConfig'
 import { useBookmarks } from '@/hooks/useBookmarks'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -105,7 +106,8 @@ export default function Bookmarks() {
     }
   }, [])
 
-  const roleRaw = (activeRoleOverride || profile?.role || 'student').toLowerCase()
+  const isAdmin = isSuperAdmin((user?.email || '').toLowerCase().trim()) || profile?.role === 'admin'
+  const roleRaw = (isAdmin ? (activeRoleOverride || 'admin') : (profile?.role || 'student')).toLowerCase()
   const isTeacher = roleRaw === 'teacher' || roleRaw === 'faculty'
   const isPhd = roleRaw === 'phd' || roleRaw === 'research'
   const isStudent = !isTeacher && !isPhd

@@ -51,11 +51,13 @@ export default function Shares() {
   const [inviteRoomCode, setInviteRoomCode] = useState('')
   const [sendingInvite, setSendingInvite] = useState(false)
 
-  // Sync tab with query param
+  // Sync tab with query param (including browser back/forward when ?tab= is cleared)
   useEffect(() => {
     const tab = searchParams.get('tab')
-    if (tab && (tab === 'all' || tab === 'invites' || tab === 'shares')) {
+    if (tab === 'all' || tab === 'invites' || tab === 'shares') {
       setActiveTab(tab)
+    } else {
+      setActiveTab('all')
     }
   }, [searchParams])
 

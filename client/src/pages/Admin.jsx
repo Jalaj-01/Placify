@@ -33,8 +33,9 @@ export default function Admin() {
   const [activeTab, setActiveTab] = useState(tabFromUrl || 'overview')
 
   useEffect(() => {
-    if (tabFromUrl && tabFromUrl !== activeTab) {
-      setActiveTab(tabFromUrl)
+    const nextTab = tabFromUrl || 'overview'
+    if (nextTab !== activeTab) {
+      setActiveTab(nextTab)
     }
   }, [tabFromUrl])
 
@@ -140,7 +141,7 @@ export default function Admin() {
           <AnalyticsOverviewTab
             users={users}
             teachers={teachers}
-            onSelectTab={setActiveTab}
+            onSelectTab={handleTabChange}
           />
         )}
 

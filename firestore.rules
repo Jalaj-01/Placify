@@ -18,24 +18,48 @@ service cloud.firestore {
         );
     }
 
-    // 1. Profile collection group lookups & admin management
-    match /{path=**}/profile/{profileId} {
-      allow read: if isAuth();
-      allow write: if isAuth() && (isAdmin() || isOwner(request.auth.uid));
+    function isAllowlistedTeacher() {
+      return isAuth() &&
+        ('email' in request.auth.token) &&
+        exists(/databases/$(database)/documents/authorized_teachers/$(request.auth.token.email.lower()));
     }
 
-    // 2. Users' private data tree (root document and all subcollections)
+    // 1. Profile collection group lookups & admin management
+    match /{path=**}/profile/{profileId} {
+      allow read, write: if isAdmin();
+    }
+
+    // 2. Users' private data tree (root document and non-profile subcollections)
     match /users/{userId} {
       allow read, write: if isOwner(userId) || isAdmin();
     }
 
-    match /users/{userId}/{document=**} {
-      allow read, write: if isOwner(userId) || isAdmin();
+    match /users/{userId}/{subcollection}/{docId=**} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow write: if subcollection != 'profile' && (isOwner(userId) || isAdmin());
     }
 
-    // 3. Profile explicit write
+    // 3. Profile explicit rules: prevent self-promotion or isBlocked tampering by non-admins
     match /users/{userId}/profile/{profileId} {
-      allow read, write: if isOwner(userId) || isAdmin();
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isAdmin() || (
+        isOwner(userId) &&
+        request.resource.data.get('isBlocked', false) == false &&
+        (
+          (request.resource.data.role == 'student' && request.resource.data.get('verifiedTeacher', false) == false) ||
+          (request.resource.data.role == 'teacher' && request.resource.data.get('verifiedTeacher', false) == true && isAllowlistedTeacher())
+        )
+      );
+      allow update: if isAdmin() || (
+        isOwner(userId) &&
+        request.resource.data.get('isBlocked', false) == resource.data.get('isBlocked', false) &&
+        (
+          (request.resource.data.role == resource.data.role && request.resource.data.get('verifiedTeacher', false) == resource.data.get('verifiedTeacher', false)) ||
+          (!(resource.data.role in ['student', 'teacher', 'phd', 'admin']) && request.resource.data.role == 'student' && request.resource.data.get('verifiedTeacher', false) == false) ||
+          (request.resource.data.role == 'teacher' && request.resource.data.get('verifiedTeacher', false) == true && isAllowlistedTeacher())
+        )
+      );
+      allow delete: if isAdmin();
     }
 
     // 4. Sharing & Invites
@@ -85,16 +109,25 @@ service cloud.firestore {
     // 5. Courses + all subcollections (syllabus, roster, notices, research, assignments)
     match /courses/{courseId} {
       allow read: if isAuth();
-      allow create: if isAuth();
-      allow update, delete: if isAuth() && resource.data.instructorUid == request.auth.uid;
+      allow create: if isAuth() && request.resource.data.instructorUid == request.auth.uid;
+      allow update, delete: if isAdmin() || (isAuth() && resource.data.instructorUid == request.auth.uid);
+
+      match /roster/{studentUid} {
+        allow read: if isAuth();
+        allow write: if isAdmin()
+          || get(/databases/$(database)/documents/courses/$(courseId)).data.instructorUid == request.auth.uid
+          || (isAuth() && studentUid == request.auth.uid);
+      }
 
       match /{subcollection}/{docId} {
         allow read: if isAuth();
-        allow write: if isAuth();
+        allow write: if isAdmin()
+          || get(/databases/$(database)/documents/courses/$(courseId)).data.instructorUid == request.auth.uid;
 
         match /{nested=**} {
           allow read: if isAuth();
-          allow write: if isAuth();
+          allow write: if isAdmin()
+            || get(/databases/$(database)/documents/courses/$(courseId)).data.instructorUid == request.auth.uid;
         }
       }
     }

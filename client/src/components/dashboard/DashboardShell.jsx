@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   BookOpen, Briefcase, FolderOpen, LayoutDashboard,
   Share2, Sparkles, Terminal, Users, Bookmark, CircleUserRound,
-  LogOut
+  LogOut, WifiOff
 } from 'lucide-react'
 import { useAppStore } from '@/store/useAppStore'
 import { subscribeSharesAndInvites } from '@/services/firestoreService'
@@ -47,6 +47,7 @@ export default function DashboardShell({ children, user, profile, onSignOut }) {
   const openAICoach = useAppStore((state) => state.openAICoach)
   const openTimerSetup = useAppStore((state) => state.openTimerSetup)
   const pendingInvites = useAppStore((state) => state.pendingInvites)
+  const isOffline = useAppStore((state) => state.isOffline)
   const [profileOpen, setProfileOpen] = useState(false)
   const profileWrapRef = useRef(null)
   const [combinedSharesCount, setCombinedSharesCount] = useState(0)
@@ -205,6 +206,16 @@ export default function DashboardShell({ children, user, profile, onSignOut }) {
 
   return (
     <div className="pnew-dashboard-shell">
+      {isOffline && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/15 px-3.5 py-2 text-xs font-semibold text-amber-700 dark:text-amber-300 backdrop-blur-md shadow-lg print:hidden"
+        >
+          <WifiOff className="h-3.5 w-3.5 shrink-0" />
+          <span>Offline mode — changes will sync when reconnected</span>
+        </div>
+      )}
       {/* ─── Compact Mac-Style Floating Dock Sidebar Rail (Isolated Low-Latency Component) ─── */}
       <MacDockRail
         totalBadgeCount={totalBadgeCount}

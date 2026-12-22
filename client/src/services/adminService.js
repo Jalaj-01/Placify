@@ -43,8 +43,9 @@ export async function addAuthorizedTeacher(adminUser, { email, name = '', depart
     throw new Error('This email is already on the authorized teacher list.')
   }
 
-  // 2. Add to authorized_teachers collection
-  const teacherRef = await addDoc(collection(db, 'authorized_teachers'), {
+  // 2. Add to authorized_teachers collection keyed by normalized email
+  const teacherDocRef = doc(db, 'authorized_teachers', cleanEmail)
+  await setDoc(teacherDocRef, {
     email: cleanEmail,
     name: name.trim() || 'Faculty Member',
     department: department.trim(),
@@ -82,7 +83,7 @@ export async function addAuthorizedTeacher(adminUser, { email, name = '', depart
     designation,
   })
 
-  return teacherRef.id
+  return cleanEmail
 }
 
 /**
@@ -147,7 +148,7 @@ export async function bulkAddAuthorizedTeachers(adminUser, teacherList = []) {
     const batch = writeBatch(db)
 
     for (const t of chunk) {
-      const docRef = doc(collection(db, 'authorized_teachers'))
+      const docRef = doc(db, 'authorized_teachers', t.email)
       batch.set(docRef, {
         email: t.email,
         name: t.name,

@@ -54,12 +54,17 @@ function AppContent() {
   const isStudentDashboard = location.pathname === '/dashboard' && (activeDashboardRole === 'student' || activeDashboardRole === 'learner')
 
   useEffect(() => {
-    const version = localStorage.getItem('placify_palette_version')
-    let saved = localStorage.getItem('placify_theme')
-    if (version !== 'v2') {
-      localStorage.setItem('placify_palette_version', 'v2')
-      localStorage.setItem('placify_theme', 'light')
-      saved = 'light'
+    let saved = 'light'
+    try {
+      const version = localStorage.getItem('placify_palette_version')
+      saved = localStorage.getItem('placify_theme') || 'light'
+      if (version !== 'v2') {
+        localStorage.setItem('placify_palette_version', 'v2')
+        localStorage.setItem('placify_theme', 'light')
+        saved = 'light'
+      }
+    } catch {
+      saved = theme || 'light'
     }
     if (saved === 'dark') {
       document.documentElement.classList.add('dark')

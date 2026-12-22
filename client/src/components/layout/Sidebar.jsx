@@ -201,7 +201,15 @@ export default function Sidebar({ user, onSignOut }) {
               onClick={(e) => handleNavClick(item, e)}
               end={to === '/' || to === '/dashboard' || to === '/admin'}
               className={({ isActive }) => {
-                const active = (isActive && !item.to.includes('?') && !isNotebook && !isStickyNotes) || isQueryActive || isActiveCoach || isActiveTimer || isActiveNotebook || isActiveStickyNotes || isActiveInvites
+                const isAdminRoot = item.to === '/admin'
+                const active =
+                  (isActive && !item.to.includes('?') && !isAdminRoot && !isNotebook && !isStickyNotes) ||
+                  isQueryActive ||
+                  isActiveCoach ||
+                  isActiveTimer ||
+                  isActiveNotebook ||
+                  isActiveStickyNotes ||
+                  isActiveInvites
                 return cn(
                   'mx-auto flex h-9 w-9 items-center justify-center rounded-xl border border-transparent p-0 transition-all relative group',
                   active
