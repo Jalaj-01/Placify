@@ -1154,7 +1154,7 @@ async function main() {
       } else {
         const testEnv = {
           ...process.env,
-          VITE_FIREBASE_API_KEY: 'AIzaSyDummyKeyForLocalFeatureCheck12345',
+          VITE_FIREBASE_API_KEY: 'demo-api-key',
           VITE_FIREBASE_AUTH_DOMAIN: 'placement-tracker-5acc4.firebaseapp.com',
           VITE_FIREBASE_PROJECT_ID: 'placement-tracker-5acc4',
           VITE_FIREBASE_STORAGE_BUCKET: 'placement-tracker-5acc4.firebasestorage.app',
